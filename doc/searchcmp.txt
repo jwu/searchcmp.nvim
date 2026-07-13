@@ -1,0 +1,71 @@
+*searchcmp.nvim* *searchcmp*
+
+			searchcmp.nvim
+
+A native Neovim search-completion plugin for / and ?.
+
+==============================================================================
+USAGE                                                            *searchcmp-usage*
+
+searchcmp.nvim does not define default normal-mode key mappings. Add mappings
+for its search <Plug> targets in your configuration:
+
+>
+  vim.keymap.set('n', '/', '<Plug>(searchcmp-forward)', { remap = true })
+  vim.keymap.set('n', '?', '<Plug>(searchcmp-backward)', { remap = true })
+<
+
+Start a search with |<Plug>(searchcmp-forward)| or
+|<Plug>(searchcmp-backward)|. searchcmp.nvim temporarily handles <Tab> and
+<S-Tab> for that command line, restoring their prior mappings when it closes.
+Type a word prefix, then use <Tab> to select the
+next candidate or <S-Tab> to select the previous candidate. The candidate is
+returned as normal command-line input, so |'incsearch'| updates the active search
+and cursor immediately. Candidates are complete |'iskeyword'| words from the
+current buffer. Prefix matching follows |'ignorecase'| and |'smartcase'|, then
+orders candidates from the cursor, wrapping at the end or beginning of the
+buffer.  Duplicate words appear once per completion cycle.
+
+The selected word is inserted literally.  searchcmp.nvim does not add word
+boundaries or escape regular-expression characters.
+
+If no candidate matches the prefix, <Tab> leaves the command line unchanged.
+Outside of a search started by searchcmp.nvim, existing command-line mappings,
+including completion provided by other plugins, are left unchanged.
+
+==============================================================================
+PLUG MAPPINGS                                                    *searchcmp-mappings*
+
+<Plug>(searchcmp-forward)                       *<Plug>(searchcmp-forward)*
+	Start a forward (`/`) search-completion session.
+
+<Plug>(searchcmp-backward)                      *<Plug>(searchcmp-backward)*
+	Start a backward (`?`) search-completion session.
+
+<Plug>(searchcmp-next)                          *<Plug>(searchcmp-next)*
+	Select the next candidate in an active session. This mapping is installed
+	temporarily while a searchcmp session is active.
+
+<Plug>(searchcmp-previous)                      *<Plug>(searchcmp-previous)*
+	Select the previous candidate in an active session. This mapping is installed
+	temporarily while a searchcmp session is active.
+
+==============================================================================
+LUA API                                                         *searchcmp-api*
+
+require('searchcmp').start({command})                            *searchcmp.start()*
+	Start a completion session and open search {command}, which must be '/' or
+	'?'.  This is used by the normal-mode <Plug> mappings.
+
+require('searchcmp').complete({direction}, {fallback})         *searchcmp.complete()*
+	Return an expression-mapping result for an active session.  {direction} is
+	1 for the next candidate or -1 for the previous candidate.  {fallback} is
+	returned when completion is inactive.
+
+require('searchcmp').reset()                                      *searchcmp.reset()*
+	Clear the active completion session.  Called automatically when leaving the
+	command line.
+
+==============================================================================
+
+vim:tw=78:ts=8:noet:ft=help

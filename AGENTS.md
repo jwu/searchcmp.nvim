@@ -20,17 +20,15 @@ The project targets:
 - `tests/` — Busted tests
 - `.agents/skills/effective-neovim/` — local Neovim development guidance
 
-## Current state
+## Current behavior
 
-This is intentionally a minimal scaffold. `lua/searchcmp/init.lua` exports an empty module; search-completion behavior, commands, mappings, configuration, documentation, health checks, and tests have not yet been defined.
+The plugin completes current-buffer word prefixes during `/` and `?` searches,
+following Neovim's `ignorecase` and `smartcase` settings. Candidates are ordered by their distance from the cursor;
+`<Tab>` moves forward and `<S-Tab>` moves backward. It defines only opt-in
+`<Plug>` mappings, has no external dependencies, and targets Neovim 0.11+.
 
-Do not infer or implement search-completion semantics without confirming:
-
-- candidate sources and ranking
-- trigger keys and command-line UI behavior
-- scope (current buffer, open buffers, project, or search history)
-- default mappings and commands
-- external dependencies
+Ask before changing candidate sources, matching, case handling, ranking, trigger keys,
+command-line UI behavior, mappings, commands, dependencies, or public APIs.
 
 ## Working rules
 

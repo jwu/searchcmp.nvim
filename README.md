@@ -1,15 +1,38 @@
 # searchcmp.nvim
 
-A Neovim plugin scaffold for search completion.
+A native Neovim search-completion plugin for `/` and `?`.
+
+While entering a search, `<Tab>` completes a word prefix from the current buffer.
+Candidates are ordered by their distance from the cursor: `<Tab>` moves forward
+through the buffer and `<S-Tab>` moves backward. Completion is returned as normal
+command-line input, so `'incsearch'` immediately updates the active search and
+cursor. Prefix matching follows Neovim's `'ignorecase'` and `'smartcase'`
+settings. The selected word is inserted unchanged, so regular-expression syntax
+remains under your control.
 
 ## Requirements
 
 - Neovim 0.11+
+- No external dependencies
+
+## Installation and setup
+
+`searchcmp.nvim` defines only `<Plug>` mappings and does not override normal-mode
+keys. Map the search commands explicitly:
+
+```lua
+vim.keymap.set('n', '/', '<Plug>(searchcmp-forward)', { remap = true })
+vim.keymap.set('n', '?', '<Plug>(searchcmp-backward)', { remap = true })
+```
+
+For a search started by these mappings, searchcmp.nvim temporarily handles
+`<Tab>` and `<S-Tab>` in the command line, then restores their previous mappings
+when the command line closes. This preserves command-line completion provided by
+other plugins, such as blink.cmp, outside of an active searchcmp session. If no
+candidate matches a prefix, `<Tab>` leaves the command line unchanged.
 
 ## Development
 
 ```sh
 just check
 ```
-
-The search-completion behavior has not been implemented yet.
