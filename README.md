@@ -2,9 +2,11 @@
 
 A native Neovim search-completion plugin for `/` and `?`.
 
-While entering a search, `<Tab>` completes a word prefix from the current buffer.
-For a prefix containing a separator, such as `foo b` or `foo=b`, it completes the
-same-line text through the final word, for example to `foo bar` or `foo=bar`.
+While entering a search, `<Tab>` completes text from the current buffer. A prefix
+can begin within a word: `ch` completes to `cho` from `echo`, and `oo b`
+completes to `oo bar` from `foo bar`. For a prefix containing a separator, such
+as `foo b` or `foo=b`, it completes the same-line text through the final word,
+for example to `foo bar` or `foo=bar`.
 A slash must be escaped to complete a literal slash: `dev\/nu` completes to
 `dev\/null`, while `dev/nu` does not provide candidates. Escaped `\` and magic
 characters also match their buffer text while preserving the escape, for example

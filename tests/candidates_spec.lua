@@ -37,6 +37,15 @@ describe('searchcmp.candidates', function()
           end
           return { line:sub(start_column, end_column), start_column - 1, end_column }
         end,
+        strcharpart = function(text, start, length)
+          if length == nil then
+            return text:sub(start + 1)
+          end
+          return text:sub(start + 1, start + length)
+        end,
+        strchars = function(text)
+          return #text
+        end,
       },
       o = {
         ignorecase = false,
@@ -51,10 +60,26 @@ describe('searchcmp.candidates', function()
     _G.vim = original_vim
   end)
 
+  it('completes from a prefix within a word', function()
+    lines = { 'echo' }
+
+    local result = candidates.occurrences_for_prefix(1, { row = 0, column = 0 }, 'ch', 1)
+
+    assert.are.same({ 'cho' }, { result[1].word })
+    assert.are.same(1, result[1].column)
+  end)
+
   it('completes a multi-word prefix through its final word', function()
     local result = candidates.occurrences_for_prefix(1, { row = 0, column = 0 }, 'foo b', 1)
 
     assert.are.same({ 'foo bar', 'foo baz' }, { result[1].word, result[2].word })
+  end)
+
+  it('completes a multi-word prefix that begins within a word', function()
+    local result = candidates.occurrences_for_prefix(1, { row = 0, column = 0 }, 'oo b', 1)
+
+    assert.are.same('oo bar', result[1].word)
+    assert.are.same(1, result[1].column)
   end)
 
   it('completes a prefix with punctuation', function()

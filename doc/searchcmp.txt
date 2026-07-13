@@ -18,11 +18,12 @@ for its search <Plug> targets in your configuration:
 Start a search with |<Plug>(searchcmp-forward)| or
 |<Plug>(searchcmp-backward)|. searchcmp.nvim temporarily handles <Tab> and
 <S-Tab> for that command line, restoring their prior mappings when it closes.
-Type a word prefix, then use <Tab> to select the
-next candidate or <S-Tab> to select the previous candidate. The candidate is
+Type search text, then use <Tab> to select the next candidate or <S-Tab> to
+select the previous candidate. The candidate is
 returned as normal command-line input, so |'incsearch'| updates the active search
-and cursor immediately. Candidates are complete |'iskeyword'| words from the
-current buffer. When the prefix contains a separator and ends within a word,
+and cursor immediately. A prefix can begin within an |'iskeyword'| word: `ch`
+can complete to `cho` from `echo`, and `oo b` can complete to `oo bar` from
+`foo bar`. When the prefix contains a separator and ends within a word,
 searchcmp.nvim completes the same-line text through that final word: `foo b` can
 complete to `foo bar`, and `foo=b` can complete to `foo=bar`. A slash must be
 escaped to complete a literal slash: `dev\/nu` completes to `dev\/null`, while

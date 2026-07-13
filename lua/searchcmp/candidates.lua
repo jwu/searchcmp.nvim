@@ -141,32 +141,56 @@ function M.collect_phrases(buffer, prefix, case_sensitive)
     for row, line in ipairs(vim.api.nvim_buf_get_lines(buffer, 0, -1, false)) do
       local offset = 0
       while offset < #line do
-        local _, start_column, end_column = unpack(vim.fn.matchstrpos(line, [[\k\+]], offset))
-        if start_column == -1 then
+        local word, word_start, word_end = unpack(vim.fn.matchstrpos(line, [[\k\+]], offset))
+        if word_start == -1 then
           break
         end
 
-        local remainder = line:sub(start_column + 1)
-        local comparable_remainder = case_sensitive and remainder or remainder:lower()
-        local prefix_end = start_column + #literal_prefix.text
-        local phrase_end = final_word_end(line, start_column, prefix_end)
-        if
-          comparable_remainder:sub(1, #literal_prefix.text) == comparable_prefix and phrase_end
-        then
-          local phrase = line:sub(start_column + 1, phrase_end)
-          table.insert(occurrences, {
-            word = render_phrase(literal_prefix, phrase),
-            row = row - 1,
-            column = start_column,
-            end_column = phrase_end,
-          })
+        for character_index = 0, vim.fn.strchars(word) - 1 do
+          local leading = vim.fn.strcharpart(word, 0, character_index)
+          local start_column = word_start + #leading
+          local remainder = line:sub(start_column + 1)
+          local comparable_remainder = case_sensitive and remainder or remainder:lower()
+          local prefix_end = start_column + #literal_prefix.text
+          local phrase_end = final_word_end(line, start_column, prefix_end)
+          if
+            comparable_remainder:sub(1, #literal_prefix.text) == comparable_prefix and phrase_end
+          then
+            local phrase = line:sub(start_column + 1, phrase_end)
+            table.insert(occurrences, {
+              word = render_phrase(literal_prefix, phrase),
+              row = row - 1,
+              column = start_column,
+              end_column = phrase_end,
+            })
+          end
         end
-        offset = end_column
+        offset = word_end
       end
     end
   end)
 
   return occurrences
+end
+
+---@param occurrences searchcmp.Occurrence[]
+---@return searchcmp.Occurrence[]
+local function collect_word_suffixes(occurrences)
+  local suffixes = {}
+
+  for _, occurrence in ipairs(occurrences) do
+    for character_index = 0, vim.fn.strchars(occurrence.word) - 1 do
+      local leading = vim.fn.strcharpart(occurrence.word, 0, character_index)
+      table.insert(suffixes, {
+        word = vim.fn.strcharpart(occurrence.word, character_index),
+        row = occurrence.row,
+        column = occurrence.column + #leading,
+        end_column = occurrence.end_column,
+      })
+    end
+  end
+
+  return suffixes
 end
 
 ---@param buffer integer
@@ -177,7 +201,12 @@ local function collect_for_prefix(buffer, prefix, case_sensitive)
   if prefix:find '[^%w_]' then
     return M.collect_phrases(buffer, prefix, case_sensitive)
   end
-  return M.collect(buffer)
+
+  local words = M.collect(buffer)
+  if prefix == '' then
+    return words
+  end
+  return collect_word_suffixes(words)
 end
 
 ---@param buffer integer
