@@ -5,13 +5,7 @@ local M = {}
 ---@param prefix string
 ---@return boolean
 local function is_case_sensitive(prefix)
-  if not vim.o.ignorecase then
-    return true
-  end
-  if vim.o.smartcase and vim.fn.match(prefix, [[\u]]) ~= -1 then
-    return true
-  end
-  return false
+  return not vim.o.ignorecase or (vim.o.smartcase and vim.fn.match(prefix, [[\u]]) ~= -1)
 end
 
 ---@param buffer integer
@@ -296,13 +290,18 @@ end
 ---@return string[]
 function M.for_prefix(buffer, cursor, prefix, direction)
   local case_sensitive = is_case_sensitive(prefix)
-  return matcher.order(
+  local occurrences = matcher.order_occurrences(
     collect_for_prefix(buffer, prefix, case_sensitive),
     prefix,
     cursor,
     direction,
     case_sensitive
   )
+  local words = {}
+  for index, occurrence in ipairs(occurrences) do
+    words[index] = occurrence.word
+  end
+  return words
 end
 
 return M

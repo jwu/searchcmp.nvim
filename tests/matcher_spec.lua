@@ -10,15 +10,23 @@ describe('searchcmp.matcher', function()
   }
 
   it('returns prefix matches in forward order from the cursor', function()
-    local result = matcher.order(occurrences, 'ap', { row = 0, column = 10 }, 1)
+    local result = matcher.order_occurrences(occurrences, 'ap', { row = 0, column = 10 }, 1)
 
-    assert.are.same({ 'apricot', 'apple', 'apex' }, result)
+    assert.are.same({ 'apricot', 'apple', 'apex' }, {
+      result[1].word,
+      result[2].word,
+      result[3].word,
+    })
   end)
 
   it('returns prefix matches in backward order from the cursor', function()
-    local result = matcher.order(occurrences, 'ap', { row = 0, column = 10 }, -1)
+    local result = matcher.order_occurrences(occurrences, 'ap', { row = 0, column = 10 }, -1)
 
-    assert.are.same({ 'apricot', 'apple', 'apex' }, result)
+    assert.are.same({ 'apricot', 'apple', 'apex' }, {
+      result[1].word,
+      result[2].word,
+      result[3].word,
+    })
   end)
 
   it('keeps the current word occurrence first for a matching prefix', function()
@@ -28,7 +36,7 @@ describe('searchcmp.matcher', function()
   end)
 
   it('can match prefixes without case sensitivity', function()
-    local result = matcher.order(
+    local result = matcher.order_occurrences(
       { { word = 'Apple', row = 0, column = 0, end_column = 5 } },
       'ap',
       {
@@ -39,11 +47,11 @@ describe('searchcmp.matcher', function()
       false
     )
 
-    assert.are.same({ 'Apple' }, result)
+    assert.are.same('Apple', result[1].word)
   end)
 
   it('returns no candidates when the prefix does not match', function()
-    local result = matcher.order(occurrences, 'carrot', { row = 0, column = 0 }, 1)
+    local result = matcher.order_occurrences(occurrences, 'carrot', { row = 0, column = 0 }, 1)
 
     assert.are.same({}, result)
   end)

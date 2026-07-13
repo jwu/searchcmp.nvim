@@ -15,12 +15,6 @@ local M = {}
 ---@field command_line_mappings table<string, searchcmp.CommandLineMapping|false>
 local session
 
----@param key string
----@return string
-local function keycode(key)
-  return vim.keycode(key)
-end
-
 ---@param command string
 ---@return boolean
 local function is_search_command(command)
@@ -77,12 +71,12 @@ end
 ---@return string
 function M.complete(direction, fallback)
   if not session or not is_search_command(vim.fn.getcmdtype()) then
-    return keycode(fallback)
+    return vim.keycode(fallback)
   end
 
   if not vim.api.nvim_buf_is_valid(session.buffer) then
     M.reset()
-    return keycode(fallback)
+    return vim.keycode(fallback)
   end
 
   local command_line = vim.fn.getcmdline()
@@ -99,7 +93,7 @@ function M.complete(direction, fallback)
   session.index = ((session.index + direction - 1) % #session.candidates) + 1
   local candidate = session.candidates[session.index]
   session.last_completion = candidate.word
-  return keycode '<C-E><C-U>' .. candidate.word
+  return vim.keycode '<C-E><C-U>' .. candidate.word
 end
 
 ---@param command string '/' or '?'
@@ -118,7 +112,7 @@ function M.start(command)
     index = 0,
   }
   install_completion_mappings()
-  vim.api.nvim_feedkeys(keycode(command), 'n', false)
+  vim.api.nvim_feedkeys(vim.keycode(command), 'n', false)
 end
 
 function M.reset()

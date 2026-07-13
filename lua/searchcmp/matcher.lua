@@ -98,20 +98,4 @@ function M.order_occurrences(occurrences, prefix, cursor, direction, case_sensit
   return candidates
 end
 
----@param occurrences searchcmp.Occurrence[]
----@param prefix string
----@param cursor { row: integer, column: integer }
----@param direction integer 1 for forward, -1 for backward
----@param case_sensitive? boolean defaults to true
----@return string[]
-function M.order(occurrences, prefix, cursor, direction, case_sensitive)
-  local words = {}
-  for _, occurrence in
-    ipairs(M.order_occurrences(occurrences, prefix, cursor, direction, case_sensitive))
-  do
-    table.insert(words, occurrence.word)
-  end
-  return words
-end
-
 return M

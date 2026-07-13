@@ -69,6 +69,14 @@ describe('searchcmp.candidates', function()
     assert.are.same(1, result[1].column)
   end)
 
+  it('returns candidate words', function()
+    lines = { 'echo' }
+
+    local result = candidates.for_prefix(1, { row = 0, column = 0 }, 'ch', 1)
+
+    assert.are.same({ 'cho' }, result)
+  end)
+
   it('completes a multi-word prefix through its final word', function()
     local result = candidates.occurrences_for_prefix(1, { row = 0, column = 0 }, 'foo b', 1)
 

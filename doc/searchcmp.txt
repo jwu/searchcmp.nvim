@@ -53,12 +53,12 @@ PLUG MAPPINGS                                                    *searchcmp-mapp
 	Start a backward (`?`) search-completion session.
 
 <Plug>(searchcmp-next)                          *<Plug>(searchcmp-next)*
-	Select the next candidate in an active session. This mapping is installed
-	temporarily while a searchcmp session is active.
+	Select the next candidate in an active session. During a session, <Tab>
+	temporarily invokes this completion behavior.
 
 <Plug>(searchcmp-previous)                      *<Plug>(searchcmp-previous)*
-	Select the previous candidate in an active session. This mapping is installed
-	temporarily while a searchcmp session is active.
+	Select the previous candidate in an active session. During a session,
+	<S-Tab> temporarily invokes this completion behavior.
 
 ==============================================================================
 LUA API                                                         *searchcmp-api*
