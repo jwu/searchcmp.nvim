@@ -3,12 +3,19 @@
 A native Neovim search-completion plugin for `/` and `?`.
 
 While entering a search, `<Tab>` completes a word prefix from the current buffer.
-Candidates are ordered by their distance from the cursor: `<Tab>` moves forward
-through the buffer and `<S-Tab>` moves backward. Completion is returned as normal
-command-line input, so `'incsearch'` immediately updates the active search and
-cursor. Prefix matching follows Neovim's `'ignorecase'` and `'smartcase'`
-settings. The selected word is inserted unchanged, so regular-expression syntax
-remains under your control.
+For a prefix containing a separator, such as `foo b` or `foo=b`, it completes the
+same-line text through the final word, for example to `foo bar` or `foo=bar`.
+A slash must be escaped to complete a literal slash: `dev\/nu` completes to
+`dev\/null`, while `dev/nu` does not provide candidates. Escaped `\` and magic
+characters also match their buffer text while preserving the escape, for example
+`foo\.b` completes to `foo\.bar`. Vim regular-expression constructs, such as
+`\d` and `.*`, do not provide candidates.
+Candidates are ordered by their distance
+from the cursor: `<Tab>` moves forward through the buffer and `<S-Tab>` moves
+backward. Completion is returned as normal command-line input, so `'incsearch'`
+immediately updates the active search and cursor. Prefix matching follows Neovim's
+`'ignorecase'` and `'smartcase'` settings. The selected text is inserted unchanged,
+so regular-expression syntax remains under your control.
 
 ## Requirements
 
