@@ -27,10 +27,11 @@ can complete to `cho` from `echo`, and `oo b` can complete to `oo bar` from
 searchcmp.nvim completes the same-line text through that final word: `foo b` can
 complete to `foo bar`, and `foo=b` can complete to `foo=bar`. A slash must be
 escaped to complete a literal slash: `dev\/nu` completes to `dev\/null`, while
-`dev/nu` does not provide candidates. Escaped `\` and magic characters also
-match their buffer text while preserving the escape, for example `foo\.b`
-completes to `foo\.bar`. Vim regular-expression constructs, such as `\d` and
-`.*`, do not provide candidates. Prefix matching follows |'ignorecase'| and
+`dev/nu` does not provide candidates. Escaped ordinary characters, `\`, and
+magic characters also match their buffer text while preserving the escape; for
+example, `foo\ b` completes to `foo\ bar`, `foo\-b` completes to `foo\-bar`, and
+`foo\.b` completes to `foo\.bar`. Vim regular-expression constructs, such as
+`\d` and `.*`, do not provide candidates. Prefix matching follows |'ignorecase'| and
 |'smartcase'|, then orders candidates from the cursor,
 wrapping at the end or beginning of the buffer.  Duplicate candidates appear once
 per completion cycle.

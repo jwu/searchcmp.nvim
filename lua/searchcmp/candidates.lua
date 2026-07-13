@@ -52,6 +52,69 @@ local magic_characters = {
   ['$'] = true,
 }
 
+-- Escapes not listed here preserve an ordinary character literally in Vim patterns.
+local regular_expression_escapes = {
+  ['.'] = true,
+  ['*'] = true,
+  ['['] = true,
+  ['~'] = true,
+  ['+'] = true,
+  ['='] = true,
+  ['?'] = true,
+  ['{'] = true,
+  ['('] = true,
+  [')'] = true,
+  ['|'] = true,
+  ['<'] = true,
+  ['>'] = true,
+  ['@'] = true,
+  ['&'] = true,
+  ['_'] = true,
+  ['%'] = true,
+  ['z'] = true,
+  ['a'] = true,
+  ['A'] = true,
+  ['b'] = true,
+  ['C'] = true,
+  ['d'] = true,
+  ['D'] = true,
+  ['e'] = true,
+  ['f'] = true,
+  ['F'] = true,
+  ['h'] = true,
+  ['H'] = true,
+  ['i'] = true,
+  ['I'] = true,
+  ['k'] = true,
+  ['K'] = true,
+  ['l'] = true,
+  ['L'] = true,
+  ['m'] = true,
+  ['M'] = true,
+  ['n'] = true,
+  ['o'] = true,
+  ['O'] = true,
+  ['p'] = true,
+  ['P'] = true,
+  ['r'] = true,
+  ['s'] = true,
+  ['S'] = true,
+  ['t'] = true,
+  ['u'] = true,
+  ['U'] = true,
+  ['v'] = true,
+  ['V'] = true,
+  ['w'] = true,
+  ['W'] = true,
+  ['x'] = true,
+  ['X'] = true,
+  ['Z'] = true,
+}
+
+for digit = 0, 9 do
+  regular_expression_escapes[tostring(digit)] = true
+end
+
 ---@class searchcmp.LiteralPrefix
 ---@field text string
 ---@field escaped boolean[] one entry per byte in `text`
@@ -70,6 +133,7 @@ local function parse_literal_prefix(prefix)
       local is_literal_escape = escaped_character == '/'
         or escaped_character == '\\'
         or vim.o.magic and magic_characters[escaped_character]
+        or not regular_expression_escapes[escaped_character]
       if escaped_character == '' or not is_literal_escape then
         return nil
       end

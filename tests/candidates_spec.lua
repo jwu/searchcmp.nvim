@@ -94,6 +94,20 @@ describe('searchcmp.candidates', function()
     assert.are.same([[dev\/null]], result[1].word)
   end)
 
+  it('matches literal escaped spaces and preserves their escaping', function()
+    local result = candidates.occurrences_for_prefix(1, { row = 0, column = 0 }, [[foo\ b]], 1)
+
+    assert.are.same([[foo\ bar]], result[1].word)
+  end)
+
+  it('matches literal escaped punctuation and preserves its escaping', function()
+    lines = { 'foo-bar' }
+
+    local result = candidates.occurrences_for_prefix(1, { row = 0, column = 0 }, [[foo\-b]], 1)
+
+    assert.are.same([[foo\-bar]], result[1].word)
+  end)
+
   it('does not complete an unescaped slash', function()
     local result = candidates.occurrences_for_prefix(1, { row = 0, column = 0 }, 'dev/nu', 1)
 
