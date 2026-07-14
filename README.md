@@ -132,7 +132,9 @@ API notes:
 
 ## Development
 
-Tests live under `tests/` and use [Busted](https://lunarmodules.github.io/busted/).
+Tests live under `tests/` and use [Busted](https://lunarmodules.github.io/busted/). `just check`
+also runs LuaLS type checking for the plugin sources; it requires Neovim and
+`lua-language-server` (or a Mason installation at its default location).
 
 ```sh
 just check

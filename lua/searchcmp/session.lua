@@ -13,6 +13,7 @@ local M = {}
 ---@field index integer
 ---@field last_completion string|nil
 ---@field command_line_mappings table<string, searchcmp.CommandLineMapping|false>
+---@type searchcmp.Session|nil
 local session
 
 ---@param command string

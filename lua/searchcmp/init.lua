@@ -1,6 +1,6 @@
 local M = {}
 
----@param command '/' or '?'
+---@param command '/'|'?'
 function M.start(command)
   require('searchcmp.session').start(command)
 end
